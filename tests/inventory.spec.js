@@ -1,0 +1,26 @@
+//@ts-check
+const { test, expect } = require('@playwright/test');
+const {LoginPage} = require('../pages/LoginPage');
+const { InventoryPage } = require('../pages/InventoryPage');
+const users = require('../data/users');
+const constants = require('../data/constants');
+const products = require('../data/products');
+
+/**@type {LoginPage} */
+let loginPage;
+/**@type {InventoryPage} */
+let inventoryPage;
+
+test.beforeEach(async ({ page }) => {
+    loginPage = new LoginPage(page);
+    inventoryPage = new InventoryPage(page);
+    await loginPage.openLoginPage();
+    await loginPage.login(users.StandardUser.username, users.StandardUser.password);
+});
+
+test('cart badge updates when a product is added to the cart', async ({ page }) => {
+    await inventoryPage.addProductToCart(products['Sauce Labs Backpack'].name);
+    const cartBadge = page.locator('.shopping_cart_badge');
+    await expect(cartBadge).toHaveText('1');
+});
+

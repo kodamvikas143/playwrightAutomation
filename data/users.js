@@ -1,0 +1,10 @@
+module.exports = {
+    'StandardUser': {
+        username: 'standard_user',
+        password: 'secret_sauce'
+    },   
+    'LockedUser': {
+        username: 'locked_out_user',
+        password: 'secret_sauce'
+    }  
+}
