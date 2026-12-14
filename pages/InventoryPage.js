@@ -1,12 +1,22 @@
-class InventoryPage {
+    class InventoryPage {
     constructor(page) {
         this.page = page;
         this.productCards = page.locator('.inventory_item');
     }
 
     async addProductToCart(productName) {
-        const productCard = this.page.locator(`.inventory_item:has-text("${productName}")`);
-        await productCard.getByRole('button', { name: 'Add to cart' }).click();
+        const productCard = this.productCards.filter({ hasText: productName });
+        const addToCartButton = productCard.locator('button');
+        await addToCartButton.click();      
     }
+
+    async printProductNames() {
+        const products = await this.page.$$('//div[@class="inventory_item_name "]');
+        for(const product of products){
+            const productName = await product.textContent();
+            console.log(productName);
+        }
+    }
+    
 }
 module.exports = { InventoryPage };

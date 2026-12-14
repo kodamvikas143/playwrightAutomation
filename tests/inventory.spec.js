@@ -18,9 +18,21 @@ test.beforeEach(async ({ page }) => {
     await loginPage.login(users.StandardUser.username, users.StandardUser.password);
 });
 
-test('cart badge updates when a product is added to the cart', async ({ page }) => {
-    await inventoryPage.addProductToCart(products['Sauce Labs Backpack'].name);
-    const cartBadge = page.locator('.shopping_cart_badge');
-    await expect(cartBadge).toHaveText('1');
+// test('cart badge updates when a product is added to the cart', async ({ page }) => {
+//     await inventoryPage.addProductToCart(products['Sauce Labs Backpack'].name);
+//     const cartBadge = page.locator('.shopping_cart_badge');
+//     await expect(cartBadge).toHaveText('1');
+// });
+
+test('print all product names', async ({ page }) => {
+    await inventoryPage.printProductNames();
 });
 
+test('add multiple products to the cart and verify the cart badge count', async ({ page }) => {
+    const productNames = Object.keys(products);
+    for (const productName of productNames) {
+        await inventoryPage.addProductToCart(productName);
+    }
+    const cartBadge = page.locator('.shopping_cart_badge');
+    await expect(cartBadge).toHaveText(productNames.length.toString());
+});
