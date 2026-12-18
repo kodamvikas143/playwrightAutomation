@@ -5,5 +5,6 @@ module.exports = {
     },
     'texts': {
         'loginPageTitle': 'Swag Labs',
+        'lockedUserErrorMessage': 'Epic sadface: Sorry, this user has been locked out.'
     }
 }

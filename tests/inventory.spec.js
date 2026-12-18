@@ -36,3 +36,9 @@ test('add multiple products to the cart and verify the cart badge count', async 
     const cartBadge = page.locator('.shopping_cart_badge');
     await expect(cartBadge).toHaveText(productNames.length.toString());
 });
+
+test('add one item in to cart and verify the cart badge count', async ({ page }) => {
+    await inventoryPage.addProductToCart(products['Sauce Labs Backpack'].name);
+    const cartBadge = page.locator('.shopping_cart_badge');
+    await expect(cartBadge).toHaveText('1');
+});

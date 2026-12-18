@@ -17,3 +17,9 @@ await loginPage.login(users.StandardUser.username, users.StandardUser.password);
 await expect(page).toHaveURL(constants.urls.inventoryURL);
 await expect(page).toHaveTitle(constants.texts.loginPageTitle);
 });
+
+test('Login with Locked User', async({page})=>{
+    await loginPage.loginwithLockedUser(users.LockedUser.username, users.LockedUser.password);
+    const errorMessage = await loginPage.VerifyLoginErrorMessage();
+    await expect(errorMessage).toContain(constants.texts.lockedUserErrorMessage);
+})
