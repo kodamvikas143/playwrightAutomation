@@ -9,6 +9,11 @@
         const addToCartButton = productCard.locator('button');
         await addToCartButton.click();      
     }
+    async removeProductFromCart(productName) {
+        const productCard = this.productCards.filter({ hasText: productName });
+        const removeFromCartButton = productCard.locator('button');
+        await removeFromCartButton.click();
+    }   
 
     async printProductNames() {
         const products = await this.page.$$('//div[@class="inventory_item_name "]');

@@ -42,3 +42,22 @@ test('add one item in to cart and verify the cart badge count', async ({ page })
     const cartBadge = page.locator('.shopping_cart_badge');
     await expect(cartBadge).toHaveText('1');
 });
+
+test('remove one item from the cart and verify the cart badge count', async ({ page }) => {
+    await inventoryPage.addProductToCart(products['Sauce Labs Backpack'].name);
+    await inventoryPage.removeProductFromCart(products['Sauce Labs Backpack'].name);
+    const cartBadge = page.locator('.shopping_cart_badge');
+    await expect(cartBadge).toHaveCount(0); // Expect no badge to be present
+});
+
+test('remove multiple items from the cart and verify the cart badge count', async ({ page }) => {
+    const productNames = Object.keys(products);
+    for (const productName of productNames) {
+        await inventoryPage.addProductToCart(productName);
+    }
+    for (const productName of productNames) {
+        await inventoryPage.removeProductFromCart(productName);
+    }
+    const cartBadge = page.locator('.shopping_cart_badge');
+    await expect(cartBadge).toHaveCount(0); // Expect no badge to be present
+});
