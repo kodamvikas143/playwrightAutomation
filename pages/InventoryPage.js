@@ -2,6 +2,7 @@
     constructor(page) {
         this.page = page;
         this.productCards = page.locator('.inventory_item');
+        this.cartButton = page.locator('.shopping_cart_link');
     }
 
     async addProductToCart(productName) {
@@ -21,6 +22,10 @@
             const productName = await product.textContent();
             console.log(productName);
         }
+    }
+
+    async goToCart(){
+        await this.cartButton.click();
     }
     
 }

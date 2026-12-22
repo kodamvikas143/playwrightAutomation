@@ -3,7 +3,9 @@ module.exports = {
         name: 'Sauce Labs Backpack',
         description: 'A red backpack with the Sauce Labs logo.',
         price: 29.99,
-        imageUrl: '/images/sauce-labs-backpack.png'
+        imageUrl: '/images/sauce-labs-backpack.png',
+        tax: 2.40,
+        total: 32.39
     },
     'Sauce Labs Bike Light': {
         name: 'Sauce Labs Bike Light',
