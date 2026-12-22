@@ -14,6 +14,7 @@ let inventoryPage;
 test.beforeEach(async ({ page }) => {
     loginPage = new LoginPage(page);
     inventoryPage = new InventoryPage(page);
+    await page.waitForTimeout(2000);
     await loginPage.openLoginPage();
     await loginPage.login(users.StandardUser.username, users.StandardUser.password);
 });

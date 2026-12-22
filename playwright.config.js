@@ -1,6 +1,6 @@
 // @ts-check
 import { defineConfig, devices } from '@playwright/test';
-require('dotenv').config();
+import 'dotenv/config';
 
 /**
  * Read environment variables from file.
@@ -29,16 +29,18 @@ export default defineConfig({
   use: {
     trace: 'on-first-retry',
     screenshot: 'on',
-    video: 'retain-on-failure'
-
+    video: 'retain-on-failure',
+  
   },
 
   /* Configure projects for major browsers */
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    }
+      use: { ...devices['Desktop Chrome'], 
+        viewport: { width: 1920 , height: 1080 },
+      },
+    },
     // ,
 
     // {
@@ -70,7 +72,7 @@ export default defineConfig({
     //   name: 'Google Chrome',
     //   use: { ...devices['Desktop Chrome'], channel: 'chrome' },
     // },
-  ],
+   ],
 
   /* Run your local dev server before starting the tests */
   // webServer: {
