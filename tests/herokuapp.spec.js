@@ -1,5 +1,6 @@
 const {test, expect} = require('@playwright/test');
 const {HeroKuAppPage} = require('../pages/HeroKuAppPage');
+const path = require('path');
 
 let heroKuAppPage;
 
@@ -32,4 +33,16 @@ test('Verify alert page functionality', async ({ page }) => {
     console.log('Alert page navigation is verified successfully');
     await heroKuAppPage.alertPageFunctionality();
     console.log('Alert page functionality is verified successfully');
+});
+
+test('Verify the file upload functionality', async ({ page }) => {  
+    await heroKuAppPage.navigateToFileUploadPage();
+    await expect(page).toHaveURL('https://the-internet.herokuapp.com/upload');
+    console.log('File upload page navigation is verified successfully');
+
+    const filePath = '/workspaces/playwrightAutomation/data/data.txt';
+    console.log(`Uploading file: ${filePath}`);
+    await heroKuAppPage.uploadFile(filePath);
+    await expect(page.locator('#uploaded-files')).toHaveText('data.txt');
+    console.log('File uploaded successfully');
 });
